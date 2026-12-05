@@ -241,3 +241,11 @@ Buat trigger harian untuk `runDailySheetSync` lewat editor atau `ScriptApp`; jan
 - Tidak ada jaminan kuota; angka dapat berubah. Verifikasi dokumentasi resmi sebelum kapasitas besar.
 - Audit statis tidak memahami semantik penuh; selalu review manual.
 - Contoh bukan produk final. Sesuaikan auth, data contract, retensi, dan UX.
+
+---
+
+## 10. Lisensi
+
+- Skill ini dilisensikan di bawah **MIT License** — lihat file [LICENSE](LICENSE).
+- Desain dan prinsip dikembangkan untuk `gas-standalone`; prinsip desain utama dipengaruhi oleh praktik dari _**Ponytail**_ (https://github.com/DietrichGebert/ponytail), dirilis di bawah **MIT License, Copyright (c) 2026 DietrichGebert**.
+- Konten sisanya merupakan hasil kerja pengembang skill ini.

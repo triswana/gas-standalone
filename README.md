@@ -10,7 +10,11 @@ Isi utama:
 - `examples/` — webhook dan batch sync yang bisa dijalankan.
 - `scripts/audit-gas.mjs` — audit statis anti-pattern.
 
-**Prinsip minimal change (dari praktik _lazy senior dev_):** sebelum menulis kode baru, pilih rung pertama dari ladder (perlu ada? → codebase → stdlib → dependency → one-liner → minimum); ambil opsi pertama yang _fully works_. Jangan menambah boilerplate/flexibility/opsional tanpa kebutuhan. _Never cut_: validation, error handling anti data loss, security, accessibility, kalibrasi, atau permintaan user.
+**Prinsip minimal change (dari praktik _lazy senior dev_):**
+
+- Pilih rung pertama dari ladder: perlu ada? → codebase → stdlib → dependency → one-liner → minimum; ambil opsi pertama yang _fully works_.
+- Jangan menambah boilerplate/flexibility/opsional tanpa kebutuhan.
+- _Never cut_: validation, error handling anti data loss, security, accessibility, kalibrasi, atau permintaan user.
 
 > Ini panduan teknis, bukan nasihat hukum. Untuk data pribadi/sensitif, libatkan legal/DPO dan security review.
 
@@ -231,24 +235,7 @@ Buat trigger harian untuk `runDailySheetSync` lewat editor atau `ScriptApp`; jan
 
 ---
 
-## 9. Migrasi dari Skill Lama
-
-Skill ini menggantikan:
-
-- `gas-standalone-architect`
-- `gas-refactor-auditor`
-
-Skill lama tidak dihapus otomatis. Setelah memverifikasi skill baru:
-
-1. Nonaktifkan/rename folder skill lama.
-2. Pindahkan command lama ke `.opencode/commands/` jika masih dipakai.
-3. Perbarui referensi internal tim.
-
-Lihat `docs/audit-existing-skills.md` untuk temuan dan alasan konsolidasi.
-
----
-
-## 10. Batasan yang Disengaja
+## 9. Batasan yang Disengaja
 
 - Tidak ada klaim "100% aman". Keamanan bergantung pada konfigurasi, data, dan operasi Anda.
 - Tidak ada jaminan kuota; angka dapat berubah. Verifikasi dokumentasi resmi sebelum kapasitas besar.

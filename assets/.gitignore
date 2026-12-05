@@ -1,0 +1,18 @@
+# Credentials — never commit
+.clasprc.json
+
+# .clasp.json is intentionally NOT ignored: it only contains scriptId/rootDir.
+# Ignore it explicitly if your organization treats script IDs as sensitive.
+
+# Environment and secrets
+.env
+.env.*
+
+# Tooling
+node_modules/
+coverage/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

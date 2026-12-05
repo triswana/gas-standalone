@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <base target="_top" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catatan Tim</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #cbd5e1;
+        --primary: #1d4ed8;
+        --primary-contrast: #ffffff;
+        --danger: #b91c1c;
+        --focus: #f59e0b;
+        --radius: 0.75rem;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .page {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.25;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 1.125rem;
+        margin: 0 0 0.75rem;
+      }
+
+      .viewer {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.375rem;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 7rem;
+        resize: vertical;
+        padding: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        font: inherit;
+        color: inherit;
+        background: var(--surface);
+      }
+
+      textarea:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .help {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        margin: 0.375rem 0 0;
+      }
+
+      .error {
+        color: var(--danger);
+        font-weight: 600;
+        margin: 0.5rem 0 0;
+      }
+
+      button {
+        margin-top: 0.75rem;
+        min-height: 44px;
+        padding: 0.625rem 1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: var(--primary);
+        color: var(--primary-contrast);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button[disabled] {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
+      .status {
+        min-height: 1.5rem;
+        margin: 0.75rem 0 0;
+        color: var(--muted);
+      }
+
+      .status.error {
+        color: var(--danger);
+      }
+
+      .notes {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .note {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.875rem;
+        background: var(--surface);
+      }
+
+      .note-meta {
+        color: var(--muted);
+        font-size: 0.8125rem;
+        margin-bottom: 0.375rem;
+      }
+
+      .note-body {
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .empty {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      footer {
+        color: var(--muted);
+        font-size: 0.8125rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+      }
+
+      @media (max-width: 30rem) {
+        .page {
+          padding: 1rem 0.75rem 2rem;
+        }
+
+        .help {
+          flex-direction: column;
+          gap: 0.125rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="app" data-bootstrap="<?= bootstrapJson ?>">
+      <header>
+        <h1 id="app-title">Catatan Tim</h1>
+        <span class="viewer" id="viewer">Pengguna</span>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="compose-title">
+          <h2 id="compose-title">Tulis catatan</h2>
+          <form id="note-form" novalidate>
+            <label for="note">Catatan baru</label>
+            <textarea
+              id="note"
+              name="note"
+              rows="4"
+              maxlength="1000"
+              required
+              aria-describedby="note-help note-error"
+            ></textarea>
+            <p class="help" id="note-help">
+              <span>Maksimal 1000 karakter.</span>
+              <span id="counter">0/1000</span>
+            </p>
+            <p class="error" id="note-error" role="alert" hidden></p>
+            <button id="submit" type="submit">Simpan catatan</button>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section aria-labelledby="list-title">
+          <h2 id="list-title">Catatan terbaru</h2>
+          <p class="empty" id="empty" hidden>Belum ada catatan.</p>
+          <ul class="notes" id="notes" aria-busy="false"></ul>
+        </section>
+      </main>
+
+      <footer>
+        <span id="footer-app">Catatan Tim</span> · <span id="footer-version">1.0.0</span>
+      </footer>
+    </div>
+
+    <noscript>
+      <p style="max-width: 48rem; margin: 1rem auto; padding: 0 1rem">
+        Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript lalu muat ulang halaman.
+      </p>
+    </noscript>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var app = document.getElementById('app');
+        var form = document.getElementById('note-form');
+        var noteInput = document.getElementById('note');
+        var counter = document.getElementById('counter');
+        var noteError = document.getElementById('note-error');
+        var statusEl = document.getElementById('status');
+        var submitButton = document.getElementById('submit');
+        var notesList = document.getElementById('notes');
+        var emptyEl = document.getElementById('empty');
+        var viewerEl = document.getElementById('viewer');
+
+        var bootstrap = {};
+        try {
+          bootstrap = JSON.parse(app.getAttribute('data-bootstrap') || '{}');
+        } catch (err) {
+          showStatus('Aplikasi tidak dapat memuat konfigurasi. Muat ulang halaman.', true);
+        }
+
+        var locale = bootstrap.locale || 'id';
+        var timezone = bootstrap.timezone || 'Asia/Jakarta';
+        var dateFormatter = new Intl.DateTimeFormat(locale, {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+          timeZone: timezone,
+        });
+
+        // Allowlist eksplisit: jangan memakai dispatch dinamis seperti runner[fnName].
+        // Tambahkan fungsi server baru di sini setelah otorisasinya diverifikasi.
+        function callServer(fnName, args) {
+          return new Promise(function (resolve, reject) {
+            var runner = google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(function (error) {
+                reject(error);
+              });
+            var callArgs = args || [];
+
+            switch (fnName) {
+              case 'getDashboardData':
+                runner.getDashboardData();
+                break;
+              case 'saveNote':
+                runner.saveNote(callArgs[0]);
+                break;
+              default:
+                reject(new Error('Fungsi server tidak dikenal.'));
+            }
+          });
+        }
+
+        function formatDate(value) {
+          var date = new Date(value);
+          if (isNaN(date.getTime())) return '';
+          try {
+            return dateFormatter.format(date);
+          } catch (err) {
+            return date.toISOString();
+          }
+        }
+
+        function showStatus(message, isError) {
+          statusEl.textContent = message || '';
+          statusEl.classList.toggle('error', !!isError);
+        }
+
+        function showFieldError(message) {
+          noteError.textContent = message || '';
+          noteError.hidden = !message;
+          noteInput.setAttribute('aria-invalid', message ? 'true' : 'false');
+        }
+
+        function errorMessage(error, fallback) {
+          var base = fallback || 'Terjadi kesalahan. Coba lagi.';
+          var requestId = error && error.meta && error.meta.requestId;
+          if (error && error.error && error.error.message) {
+            base = error.error.message;
+            requestId = requestId || (error.meta && error.meta.requestId);
+          } else if (error && error.message) {
+            base = 'Gagal menghubungi server. Periksa koneksi lalu coba lagi.';
+          }
+          return requestId ? base + ' Referensi: ' + requestId + '.' : base;
+        }
+
+        function setSubmitting(isSubmitting) {
+          submitButton.disabled = isSubmitting;
+          submitButton.setAttribute('aria-busy', isSubmitting ? 'true' : 'false');
+          submitButton.textContent = isSubmitting ? 'Menyimpan…' : 'Simpan catatan';
+        }
+
+        function updateCounter() {
+          counter.textContent = noteInput.value.length + '/1000';
+        }
+
+        function renderNotes(items) {
+          notesList.replaceChildren();
+
+          if (!items || !items.length) {
+            emptyEl.hidden = false;
+            return;
+          }
+
+          emptyEl.hidden = true;
+          var fragment = document.createDocumentFragment();
+
+          items.forEach(function (item) {
+            var li = document.createElement('li');
+            li.className = 'note';
+
+            var meta = document.createElement('div');
+            meta.className = 'note-meta';
+            var parts = [];
+            if (item.author) parts.push(item.author);
+            var formatted = formatDate(item.timestamp);
+            if (formatted) parts.push(formatted);
+            meta.textContent = parts.join(' · ');
+
+            var body = document.createElement('p');
+            body.className = 'note-body';
+            body.textContent = item.note || '';
+
+            li.appendChild(meta);
+            li.appendChild(body);
+            fragment.appendChild(li);
+          });
+
+          notesList.appendChild(fragment);
+        }
+
+        async function loadNotes() {
+          notesList.setAttribute('aria-busy', 'true');
+          showStatus('Memuat catatan…', false);
+
+          try {
+            var response = await callServer('getDashboardData', []);
+            if (!response || !response.success) {
+              showStatus(errorMessage(response, 'Gagal memuat catatan.'), true);
+              return;
+            }
+            renderNotes(response.data.items);
+            showStatus('', false);
+          } catch (err) {
+            showStatus(errorMessage(err, 'Gagal memuat catatan.'), true);
+          } finally {
+            notesList.setAttribute('aria-busy', 'false');
+          }
+        }
+
+        function createRequestId() {
+          if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            return window.crypto.randomUUID().replace(/-/g, '');
+          }
+          return (
+            Date.now().toString(36) +
+            Math.random().toString(36).slice(2, 12) +
+            Math.random().toString(36).slice(2, 8)
+          );
+        }
+
+        form.addEventListener('submit', async function (event) {
+          event.preventDefault();
+          showFieldError('');
+          showStatus('', false);
+
+          var note = noteInput.value.trim();
+          if (!note) {
+            showFieldError('Catatan tidak boleh kosong.');
+            noteInput.focus();
+            return;
+          }
+          if (note.length > 1000) {
+            showFieldError('Catatan maksimal 1000 karakter.');
+            noteInput.focus();
+            return;
+          }
+
+          setSubmitting(true);
+          showStatus('Menyimpan catatan…', false);
+
+          try {
+            var response = await callServer('saveNote', [
+              { note: note, clientRequestId: createRequestId() },
+            ]);
+
+            if (!response || !response.success) {
+              showStatus(errorMessage(response, 'Gagal menyimpan catatan.'), true);
+              return;
+            }
+
+            if (response.data.duplicate) {
+              showStatus('Catatan ini sudah tersimpan sebelumnya.', false);
+            } else {
+              noteInput.value = '';
+              updateCounter();
+              showStatus('Catatan tersimpan.', false);
+            }
+
+            await loadNotes();
+          } catch (err) {
+            showStatus(errorMessage(err, 'Gagal menyimpan catatan.'), true);
+          } finally {
+            setSubmitting(false);
+          }
+        });
+
+        noteInput.addEventListener('input', function () {
+          updateCounter();
+          if (!noteError.hidden) showFieldError('');
+        });
+
+        noteInput.addEventListener('keydown', function (event) {
+          if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+            event.preventDefault();
+            form.requestSubmit();
+          }
+        });
+
+        if (bootstrap.viewer && bootstrap.viewer.email) {
+          viewerEl.textContent = bootstrap.viewer.email;
+        }
+
+        if (bootstrap.appName) {
+          document.getElementById('app-title').textContent = bootstrap.appName;
+          document.getElementById('footer-app').textContent = bootstrap.appName;
+          document.title = bootstrap.appName;
+        }
+
+        if (bootstrap.version) {
+          document.getElementById('footer-version').textContent = bootstrap.version;
+        }
+
+        updateCounter();
+        loadNotes();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# Credentials
+.clasprc.json
+.clasp.json
+.env
+.env.*
+
+# Tooling
+node_modules/
+coverage/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

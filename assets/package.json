@@ -1,0 +1,20 @@
+{
+  "name": "gas-standalone-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template proyek Google Apps Script standalone dengan lint, format, audit, dan clasp.",
+  "scripts": {
+    "check": "node --check < Code.gs && node --check < AppUtils.gs && node --check < BatchRunner.gs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "audit": "node scripts/audit-gas.mjs .",
+    "verify": "npm run check && npm run lint && npm run format:check && npm run audit"
+  },
+  "devDependencies": {
+    "@google/clasp": "^2.4.2",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.0.0"
+  }
+}
